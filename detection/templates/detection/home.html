@@ -1,0 +1,44 @@
+{% extends 'detection/base.html' %}
+
+{% block title %}Home - Suspicious Activity Detection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card mt-5">
+            <div class="card-body text-center py-5">
+                <h1 class="mb-4">Suspicious Activity Detection System</h1>
+                <p class="lead mb-4">Advanced CNN + LRCN hybrid model for real-time activity recognition and alerts</p>
+                
+                <div class="row mt-5">
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Upload Video</h5>
+                                <p class="card-text">Analyze your video for suspicious activities</p>
+                                <a href="{% url 'upload_video' %}" class="btn btn-primary">Upload Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">View Dashboard</h5>
+                                <p class="card-text">Monitor all detected activities</p>
+                                <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                
+                <ul class="list-unstyled">
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

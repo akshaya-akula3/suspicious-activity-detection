@@ -1,0 +1,75 @@
+{% extends 'detection/base.html' %}
+
+{% block title %}Upload Video - Suspicious Activity Detection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">Upload Video for Analysis</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data" id="uploadForm">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="id_video_file" class="form-label">Video File *</label>
+                        {{ form.video_file }}
+                        <small class="form-text text-muted">
+                            Supported formats: MP4, AVI, MOV, FLV (Max 5MB)
+                        </small>
+                        {% if form.video_file.errors %}
+                            <div class="alert alert-danger mt-2">{{ form.video_file.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_detected_by" class="form-label">Camera/Location Name</label>
+                        {{ form.detected_by }}
+                        <small class="form-text text-muted">
+                            E.g., Front Door, Back Entrance, Main Hall
+                        </small>
+                        {% if form.detected_by.errors %}
+                            <div class="alert alert-danger mt-2">{{ form.detected_by.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_description" class="form-label">Description</label>
+                        {{ form.description }}
+                        <small class="form-text text-muted">
+                            Any additional details about the video
+                        </small>
+                        {% if form.description.errors %}
+                            <div class="alert alert-danger mt-2">{{ form.description.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                            <span id="submitText">Analyze Video</span>
+                            <span id="submitSpinner" class="spinner-border spinner-border-sm ms-2" style="display:none;"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <hr>
+                <p class="text-muted small">
+                    <strong>Note:</strong> Processing may take a few moments depending on video length and your system performance.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    document.getElementById('uploadForm').addEventListener('submit', function() {
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('submitText').style.display = 'none';
+        document.getElementById('submitSpinner').style.display = 'inline-block';
+    });
+</script>
+{% endblock %}
+{% endblock %}

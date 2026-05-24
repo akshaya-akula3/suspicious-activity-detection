@@ -1,0 +1,63 @@
+{% extends 'detection/base.html' %}
+
+{% block title %}Detection Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">Detection Result</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Activity ID</h6>
+                        <p class="h6">#{{ activity.id }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Status</h6>
+                        <span class="badge bg-info">{{ activity.get_status_display }}</span>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Detection Time</h6>
+                        <p>{{ activity.timestamp }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Location</h6>
+                        <p>{{ activity.detected_by }}</p>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Confidence Score</h6>
+                        <p>{{ activity.confidence_score }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Alert Sent</h6>
+                        <p>{{ activity.alert_sent }}</p>
+                    </div>
+                </div>
+
+                {% if activity.description %}
+                    <div class="mb-4">
+                        <h6 class="text-muted">Description</h6>
+                        <p>{{ activity.description }}</p>
+                    </div>
+                {% endif %}
+
+                <hr>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="{% url 'upload_video' %}" class="btn btn-primary">Upload Another Video</a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-secondary">View Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

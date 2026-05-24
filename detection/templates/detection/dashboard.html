@@ -1,0 +1,84 @@
+{% extends 'detection/base.html' %}
+
+{% block title %}Dashboard - Suspicious Activity Detection{% endblock %}
+
+{% block content %}
+<div class="mt-5">
+    <h2 class="mb-4">Activity Dashboard</h2>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Total Activities</h6>
+                    <h2 class="text-primary">{{ total_activities }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Confirmed</h6>
+                    <h2 class="text-success">{{ confirmed_activities }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Pending Review</h6>
+                    <h2 class="text-warning">{{ pending_activities }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activities Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">Recent Activities</h5>
+        </div>
+        <div class="card-body">
+            {% if activities %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Confidence</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for activity in activities %}
+                                <tr>
+                                    <td>#{{ activity.id }}</td>
+                                    <td>{{ activity.timestamp|date:"M d, Y H:i" }}</td>
+                                    <td>{{ activity.detected_by }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ activity.status|default:'secondary' }}">
+                                            {{ activity.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {{ activity.confidence_score|floatformat:2 }}%
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'detection_result' activity.id %}" class="btn btn-sm btn-primary">View</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-center text-muted py-4">No activities recorded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
