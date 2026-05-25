@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.http import JsonResponse
 from .forms import VideoUploadForm
 from .models import SuspiciousActivity
-from .utils import SimpleMotionDetector
+from detection.ml.inference import predict_activity
 from .notifications import NotificationManager
 import os
 from django.conf import settings
@@ -30,8 +30,9 @@ def upload_video(request):
             # Run detection on the video
             try:
                 video_path = activity.video_file.path
-                is_suspicious, confidence = SimpleMotionDetector.detect(video_path)
-                
+                label, confidence = predict_activity(video_path)
+                is_suspicious = label != "Normal"
+                activity.description = label
                 # Update activity with detection results
                 activity.confidence_score = confidence
                 
